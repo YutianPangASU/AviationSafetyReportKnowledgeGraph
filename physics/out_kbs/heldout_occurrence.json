@@ -1,0 +1,355 @@
+{
+  "split_year": 2015,
+  "n_train": 25742,
+  "n_test": 8481,
+  "targets": {
+    "y_ice": {
+      "n_pos_train": 789,
+      "n_pos_test": 347,
+      "prevalence_test": 0.0409,
+      "arms": {
+        "chart physics (no fit)": {
+          "auc": 0.5731,
+          "auc_ci95": [
+            0.5443,
+            0.6019
+          ],
+          "average_precision": 0.0498,
+          "brier": 0.55066
+        },
+        "physics, calibrated on train years": {
+          "auc": 0.5739,
+          "auc_ci95": [
+            0.5459,
+            0.6018
+          ],
+          "average_precision": 0.049,
+          "brier": 0.03931
+        },
+        "corpus only (covariates)": {
+          "auc": 0.5501,
+          "auc_ci95": [
+            0.5199,
+            0.5803
+          ],
+          "average_precision": 0.0546,
+          "brier": 0.03933
+        },
+        "corpus + raw temperature and dewpoint": {
+          "auc": 0.5963,
+          "auc_ci95": [
+            0.5684,
+            0.6243
+          ],
+          "average_precision": 0.0611,
+          "brier": 0.03927
+        },
+        "hybrid (covariates + calibrated physics)": {
+          "auc": 0.5795,
+          "auc_ci95": [
+            0.551,
+            0.608
+          ],
+          "average_precision": 0.0529,
+          "brier": 0.03933
+        },
+        "hybrid, sign-inverted margin": {
+          "auc": 0.5501,
+          "auc_ci95": [
+            0.5199,
+            0.5803
+          ],
+          "average_precision": 0.0546,
+          "brier": 0.03933
+        },
+        "hybrid, permuted margin": {
+          "auc": 0.5462,
+          "auc_ci95": [
+            0.5163,
+            0.576
+          ],
+          "average_precision": 0.0535,
+          "brier": 0.03935
+        }
+      },
+      "hybrid_reliability_by_decile": [
+        {
+          "decile": 0,
+          "p_mean": 0.0086,
+          "realized": 0.013,
+          "n": 849
+        },
+        {
+          "decile": 1,
+          "p_mean": 0.014,
+          "realized": 0.0212,
+          "n": 849
+        },
+        {
+          "decile": 2,
+          "p_mean": 0.0179,
+          "realized": 0.0472,
+          "n": 847
+        },
+        {
+          "decile": 3,
+          "p_mean": 0.0213,
+          "realized": 0.0424,
+          "n": 849
+        },
+        {
+          "decile": 4,
+          "p_mean": 0.0246,
+          "realized": 0.0366,
+          "n": 847
+        },
+        {
+          "decile": 5,
+          "p_mean": 0.0284,
+          "realized": 0.0412,
+          "n": 850
+        },
+        {
+          "decile": 6,
+          "p_mean": 0.0327,
+          "realized": 0.0579,
+          "n": 846
+        },
+        {
+          "decile": 7,
+          "p_mean": 0.0384,
+          "realized": 0.0531,
+          "n": 848
+        },
+        {
+          "decile": 8,
+          "p_mean": 0.0468,
+          "realized": 0.0413,
+          "n": 848
+        },
+        {
+          "decile": 9,
+          "p_mean": 0.0738,
+          "realized": 0.0554,
+          "n": 848
+        }
+      ]
+    },
+    "y_ice_ef": {
+      "n_pos_train": 752,
+      "n_pos_test": 334,
+      "prevalence_test": 0.0394,
+      "arms": {
+        "chart physics (no fit)": {
+          "auc": 0.5717,
+          "auc_ci95": [
+            0.5427,
+            0.6008
+          ],
+          "average_precision": 0.0469,
+          "brier": 0.55154
+        },
+        "physics, calibrated on train years": {
+          "auc": 0.5732,
+          "auc_ci95": [
+            0.545,
+            0.6013
+          ],
+          "average_precision": 0.0465,
+          "brier": 0.03793
+        },
+        "corpus only (covariates)": {
+          "auc": 0.5443,
+          "auc_ci95": [
+            0.5139,
+            0.5747
+          ],
+          "average_precision": 0.0542,
+          "brier": 0.03794
+        },
+        "corpus + raw temperature and dewpoint": {
+          "auc": 0.5899,
+          "auc_ci95": [
+            0.5613,
+            0.6186
+          ],
+          "average_precision": 0.0613,
+          "brier": 0.03788
+        },
+        "hybrid (covariates + calibrated physics)": {
+          "auc": 0.5719,
+          "auc_ci95": [
+            0.5429,
+            0.601
+          ],
+          "average_precision": 0.0492,
+          "brier": 0.03798
+        },
+        "hybrid, sign-inverted margin": {
+          "auc": 0.5443,
+          "auc_ci95": [
+            0.5139,
+            0.5747
+          ],
+          "average_precision": 0.0542,
+          "brier": 0.03794
+        },
+        "hybrid, permuted margin": {
+          "auc": 0.5433,
+          "auc_ci95": [
+            0.5124,
+            0.5741
+          ],
+          "average_precision": 0.052,
+          "brier": 0.03795
+        }
+      },
+      "hybrid_reliability_by_decile": [
+        {
+          "decile": 0,
+          "p_mean": 0.0078,
+          "realized": 0.0153,
+          "n": 849
+        },
+        {
+          "decile": 1,
+          "p_mean": 0.0131,
+          "realized": 0.0259,
+          "n": 848
+        },
+        {
+          "decile": 2,
+          "p_mean": 0.0171,
+          "realized": 0.0318,
+          "n": 848
+        },
+        {
+          "decile": 3,
+          "p_mean": 0.0204,
+          "realized": 0.0425,
+          "n": 848
+        },
+        {
+          "decile": 4,
+          "p_mean": 0.0236,
+          "realized": 0.0425,
+          "n": 848
+        },
+        {
+          "decile": 5,
+          "p_mean": 0.0273,
+          "realized": 0.0471,
+          "n": 849
+        },
+        {
+          "decile": 6,
+          "p_mean": 0.0311,
+          "realized": 0.0507,
+          "n": 848
+        },
+        {
+          "decile": 7,
+          "p_mean": 0.0365,
+          "realized": 0.0554,
+          "n": 848
+        },
+        {
+          "decile": 8,
+          "p_mean": 0.0446,
+          "realized": 0.0295,
+          "n": 847
+        },
+        {
+          "decile": 9,
+          "p_mean": 0.0717,
+          "realized": 0.0531,
+          "n": 848
+        }
+      ]
+    }
+  },
+  "drift_checks": {
+    "paired_delong_raw_minus_hybrid_test_years": {
+      "auc_diff": 0.0168,
+      "z": 2.01,
+      "p_two_sided": 0.04409006406925344
+    },
+    "paired_delong_hybrid_minus_corpus_test_years": {
+      "auc_diff": 0.0294,
+      "z": 4.13,
+      "p_two_sided": 3.605659707196932e-05
+    },
+    "train_windows": {
+      "before_2000": {
+        "n_train": 9030,
+        "n_pos_train": 278,
+        "prevalence_train": 0.0308,
+        "raw_wx": 0.5499465367203095,
+        "hybrid": 0.5378358106896798,
+        "corpus_only": 0.508785125799912,
+        "physics_calibrated": 0.5747244107878907,
+        "raw_minus_hybrid": {
+          "auc_diff": 0.0121,
+          "z": 1.87,
+          "p_two_sided": 0.06170328143327041
+        }
+      },
+      "before_2005": {
+        "n_train": 15577,
+        "n_pos_train": 443,
+        "prevalence_train": 0.0284,
+        "raw_wx": 0.5714452233447109,
+        "hybrid": 0.5594232484841442,
+        "corpus_only": 0.5332669854859065,
+        "physics_calibrated": 0.5700081984114782,
+        "raw_minus_hybrid": {
+          "auc_diff": 0.012,
+          "z": 1.61,
+          "p_two_sided": 0.10700037705002899
+        }
+      },
+      "before_2010": {
+        "n_train": 20878,
+        "n_pos_train": 589,
+        "prevalence_train": 0.0282,
+        "raw_wx": 0.5815550622179361,
+        "hybrid": 0.5691608993168463,
+        "corpus_only": 0.5410306756638977,
+        "physics_calibrated": 0.5726957113875724,
+        "raw_minus_hybrid": {
+          "auc_diff": 0.0124,
+          "z": 1.62,
+          "p_two_sided": 0.10589727301553364
+        }
+      },
+      "before_2015": {
+        "n_train": 25742,
+        "n_pos_train": 789,
+        "prevalence_train": 0.0307,
+        "raw_wx": 0.5963238946493497,
+        "hybrid": 0.5795008534992762,
+        "corpus_only": 0.5500701860550476,
+        "physics_calibrated": 0.5738609912212516,
+        "raw_minus_hybrid": {
+          "auc_diff": 0.0168,
+          "z": 2.01,
+          "p_two_sided": 0.04409006406925344
+        }
+      }
+    },
+    "in_period_oof": {
+      "raw_wx": 0.6318,
+      "hybrid": 0.6103,
+      "corpus_only": 0.5856,
+      "physics_calibrated": 0.5816,
+      "chart_physics_no_fit": 0.5907
+    },
+    "test_years": {
+      "raw_wx": 0.5963,
+      "hybrid": 0.5795,
+      "corpus_only": 0.5501,
+      "physics_calibrated": 0.5739,
+      "chart_physics_no_fit": 0.5731
+    }
+  }
+}

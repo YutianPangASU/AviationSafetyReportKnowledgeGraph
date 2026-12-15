@@ -1,0 +1,173 @@
+{
+  "n_icing_matched": 994,
+  "n_other_matched": 2240,
+  "median_station_km": 18.75,
+  "hours_per_accident_median": 720.0,
+  "window_hours_per_accident_median": 213.0,
+  "all_hours/icing_vs_routine": {
+    "auc": 0.4483,
+    "ci95": [
+      0.4302,
+      0.4664
+    ],
+    "n_pos": 994,
+    "n_neg": 99400,
+    "mean_pi_accidents": 0.7886,
+    "mean_pi_routine": 0.818,
+    "zones": {
+      "nil": {
+        "share_accidents": 0.0322,
+        "share_hours": 0.0322,
+        "relative_risk": 1.0
+      },
+      "light": {
+        "share_accidents": 0.0483,
+        "share_hours": 0.0298,
+        "relative_risk": 1.619
+      },
+      "moderate": {
+        "share_accidents": 0.2374,
+        "share_hours": 0.1985,
+        "relative_risk": 1.196
+      },
+      "serious": {
+        "share_accidents": 0.6821,
+        "share_hours": 0.7395,
+        "relative_risk": 0.922
+      }
+    }
+  },
+  "all_hours/other_vs_routine": {
+    "auc": 0.3929,
+    "ci95": [
+      0.3812,
+      0.4046
+    ],
+    "n_pos": 2240,
+    "n_neg": 224000,
+    "mean_pi_accidents": 0.7087,
+    "mean_pi_routine": 0.7908,
+    "zones": {
+      "nil": {
+        "share_accidents": 0.0906,
+        "share_hours": 0.0518,
+        "relative_risk": 1.748
+      },
+      "light": {
+        "share_accidents": 0.0629,
+        "share_hours": 0.0351,
+        "relative_risk": 1.791
+      },
+      "moderate": {
+        "share_accidents": 0.2875,
+        "share_hours": 0.2129,
+        "relative_risk": 1.35
+      },
+      "serious": {
+        "share_accidents": 0.5589,
+        "share_hours": 0.7001,
+        "relative_risk": 0.798
+      }
+    }
+  },
+  "hour_matched/icing_vs_routine": {
+    "auc": 0.492,
+    "ci95": [
+      0.474,
+      0.5099
+    ],
+    "n_pos": 994,
+    "n_neg": 97969,
+    "mean_pi_accidents": 0.7886,
+    "mean_pi_routine": 0.7889,
+    "zones": {
+      "nil": {
+        "share_accidents": 0.0322,
+        "share_hours": 0.0423,
+        "relative_risk": 0.761
+      },
+      "light": {
+        "share_accidents": 0.0483,
+        "share_hours": 0.0412,
+        "relative_risk": 1.172
+      },
+      "moderate": {
+        "share_accidents": 0.2374,
+        "share_hours": 0.2406,
+        "relative_risk": 0.987
+      },
+      "serious": {
+        "share_accidents": 0.6821,
+        "share_hours": 0.6759,
+        "relative_risk": 1.009
+      }
+    }
+  },
+  "hour_matched/other_vs_routine": {
+    "auc": 0.4508,
+    "ci95": [
+      0.4389,
+      0.4626
+    ],
+    "n_pos": 2240,
+    "n_neg": 220730,
+    "mean_pi_accidents": 0.7087,
+    "mean_pi_routine": 0.7455,
+    "zones": {
+      "nil": {
+        "share_accidents": 0.0906,
+        "share_hours": 0.0757,
+        "relative_risk": 1.196
+      },
+      "light": {
+        "share_accidents": 0.0629,
+        "share_hours": 0.0504,
+        "relative_risk": 1.249
+      },
+      "moderate": {
+        "share_accidents": 0.2875,
+        "share_hours": 0.2554,
+        "relative_risk": 1.126
+      },
+      "serious": {
+        "share_accidents": 0.5589,
+        "share_hours": 0.6185,
+        "relative_risk": 0.904
+      }
+    }
+  },
+  "icing_vs_other_accidents_same_subset": {
+    "auc": 0.59,
+    "ci95": [
+      0.569,
+      0.6111
+    ],
+    "n_pos": 994,
+    "n_neg": 2240
+  },
+  "icing_specific_relative_risk_by_zone": {
+    "nil": 0.636,
+    "light": 0.938,
+    "moderate": 0.877,
+    "serious": 1.116
+  },
+  "icing_specific_relative_risk_by_zone_ci95": {
+    "nil": [
+      0.453,
+      0.833
+    ],
+    "light": [
+      0.681,
+      1.251
+    ],
+    "moderate": [
+      0.78,
+      0.983
+    ],
+    "serious": [
+      1.07,
+      1.163
+    ]
+  },
+  "icing_specific_relative_risk_n_boot": 2000
+}

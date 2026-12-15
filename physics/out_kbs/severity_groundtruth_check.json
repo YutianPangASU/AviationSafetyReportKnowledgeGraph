@@ -1,0 +1,179 @@
+{
+  "n_ntsb_records": 43507,
+  "coverage": {
+    "temp_dewpoint": 34223,
+    "wind": 34289,
+    "ev_type": {
+      "ACC": 42368,
+      "INC": 1139
+    },
+    "highest_injury": {
+      "NONE": 24174,
+      "MINR": 7182,
+      "FATL": 6480,
+      "SERS": 5580,
+      "": 91
+    },
+    "damage": {
+      "SUBS": 35259,
+      "DEST": 6054,
+      "": 1199,
+      "MINR": 987,
+      "UNK": 8
+    }
+  },
+  "damage_x_injury": {
+    "|": 43,
+    "|FATL": 67,
+    "|MINR": 26,
+    "|NONE": 387,
+    "|SERS": 676,
+    "DEST|": 3,
+    "DEST|FATL": 4012,
+    "DEST|MINR": 620,
+    "DEST|NONE": 626,
+    "DEST|SERS": 793,
+    "MINR|": 26,
+    "MINR|FATL": 51,
+    "MINR|MINR": 47,
+    "MINR|NONE": 694,
+    "MINR|SERS": 169,
+    "SUBS|": 18,
+    "SUBS|FATL": 2347,
+    "SUBS|MINR": 6489,
+    "SUBS|NONE": 22463,
+    "SUBS|SERS": 3942,
+    "UNK|": 1,
+    "UNK|FATL": 3,
+    "UNK|NONE": 4
+  },
+  "weather_subset": {
+    "n": 34223,
+    "p_serious_fatal": 0.2923,
+    "n_icing": 1136
+  },
+  "physics_pi_ice_auc": {
+    "vs_icing_factor": 0.5834,
+    "vs_engine_failure": 0.4778,
+    "vs_serious_fatal": 0.5324,
+    "vs_fatal": 0.5465,
+    "vs_serious_fatal_within_icing_accidents": 0.5417
+  },
+  "reliability_pi_ice_by_decile": {
+    "0": {
+      "pi_mean": 0.0247,
+      "icing_rate": 0.0129
+    },
+    "1": {
+      "pi_mean": 0.4094,
+      "icing_rate": 0.0313
+    },
+    "2": {
+      "pi_mean": 0.635,
+      "icing_rate": 0.0278
+    },
+    "3": {
+      "pi_mean": 0.7257,
+      "icing_rate": 0.0254
+    },
+    "4": {
+      "pi_mean": 0.8107,
+      "icing_rate": 0.0348
+    },
+    "5": {
+      "pi_mean": 0.8522,
+      "icing_rate": 0.0348
+    },
+    "6": {
+      "pi_mean": 0.888,
+      "icing_rate": 0.0283
+    },
+    "7": {
+      "pi_mean": 0.9157,
+      "icing_rate": 0.0371
+    },
+    "8": {
+      "pi_mean": 0.9361,
+      "icing_rate": 0.0441
+    },
+    "9": {
+      "pi_mean": 0.9544,
+      "icing_rate": 0.0555
+    }
+  },
+  "calibrated_icing_link": {
+    "auc": 0.5776,
+    "brier": 0.03198,
+    "brier_raw_pi_ice": 0.57289,
+    "brier_base_rate": 0.03209,
+    "mean_cal": 0.0332,
+    "prevalence": 0.0332,
+    "fused_depth2": {
+      "q_ef_given_ice": 0.956,
+      "mean_R": 0.0317,
+      "realized_joint": 0.0317,
+      "auc_vs_joint": 0.5733,
+      "brier": 0.03064,
+      "brier_base": 0.03073
+    }
+  },
+  "pairwise_bin_ordering": {
+    "agree": 291,
+    "pairs": 393,
+    "frac": 0.74
+  },
+  "severity_models": {
+    "serious_fatal": {
+      "prevalence": 0.2923,
+      "lr_factors": {
+        "auc": 0.8204,
+        "pr_auc": 0.6913,
+        "brier": 0.14561
+      },
+      "lr_physics_drivers": {
+        "auc": 0.5275,
+        "pr_auc": 0.3108,
+        "brier": 0.20655
+      },
+      "lr_factors_plus_physics": {
+        "auc": 0.8205,
+        "pr_auc": 0.6916,
+        "brier": 0.14559
+      },
+      "gbm_pre_outcome_covariates": {
+        "auc": 0.7524,
+        "brier": 0.17003
+      },
+      "gbm_extracted_factors": {
+        "auc": 0.8309,
+        "brier": 0.13988
+      },
+      "gbm_pre_outcome_plus_factors": {
+        "auc": 0.8596,
+        "brier": 0.12841
+      },
+      "time_blocked_lr_factors": {
+        "n_test": 13344,
+        "auc": 0.8128
+      }
+    },
+    "fatal": {
+      "prevalence": 0.1619,
+      "lr_factors": {
+        "auc": 0.886,
+        "pr_auc": 0.6597,
+        "brier": 0.08529
+      },
+      "lr_physics_drivers": {
+        "auc": 0.5353,
+        "pr_auc": 0.1793,
+        "brier": 0.13551
+      },
+      "lr_factors_plus_physics": {
+        "auc": 0.886,
+        "pr_auc": 0.6598,
+        "brier": 0.08529
+      }
+    }
+  }
+}
