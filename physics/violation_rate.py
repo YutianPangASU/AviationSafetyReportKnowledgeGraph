@@ -60,7 +60,7 @@ def f_to_c(f: float) -> float:
 def build_driver_index() -> dict[str, Drivers]:
     """ev_id -> recorded drivers from the NTSB events table.
 
-    Same hygiene as validate_carb_icing: (0,0) temperature/dewpoint pairs are
+    Same hygiene as validate_carb_icing: a dewpoint of 0 F is
     missing, dewpoint above temperature is implausible. Wind (0 kt, 0 deg) is
     likewise treated as unrecorded rather than calm, so a calm-wind violation
     can never be an artifact of a blank field.
@@ -86,7 +86,7 @@ def build_driver_index() -> dict[str, Drivers]:
         for row in r:
             d = Drivers()
             t, dp = fget(row, "wx_temp"), fget(row, "wx_dew_pt")
-            if (t is not None and dp is not None and not (t == 0 and dp == 0)
+            if (t is not None and dp is not None and dp != 0
                     and -60 < t < 130 and -60 < dp < 130 and dp <= t + 2):
                 d.temp_c, d.dew_c = f_to_c(t), f_to_c(min(dp, t))
             w, wd = fget(row, "wind_vel_kts"), fget(row, "wind_dir_deg")

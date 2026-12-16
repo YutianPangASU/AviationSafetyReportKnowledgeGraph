@@ -14,7 +14,7 @@ within three hours of the accident's clock time on every day of the month,
 which matches the diurnal cycle of the exposure.
 
 Study set: every weather-recorded NTSB accident whose chain carries
-carburetor icing (the 1,205 positives of the paper), plus a seeded random
+carburetor icing (the 1,136 positives of the paper), plus a seeded random
 sample of other weather-recorded accidents as the reference.
 
 Reported:
@@ -22,14 +22,14 @@ Reported:
     accidents against routine hours, and for the other accidents against
     routine hours, with DeLong intervals;
   * icing accidents against the other accidents on the same subset, for
-    comparison with the 0.612 of the accident-only evaluation;
+    comparison with the 0.583 of the accident-only evaluation;
   * exposure-normalized relative risk by chart zone: the share of icing
     accidents in a zone divided by the share of routine hours in it, and
     the same for the other accidents;
   * the mean chart probability over routine hours, the exposure-side
     average that Eq. (calib) would need for a per-flight-hour level.
 
-Data: https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/ (cached under
+Data: https://noaa-isd-pds.s3.amazonaws.com/isd-lite/ (cached under
 data/isd_lite/) and isd-history.csv. Output: physics/out/metar_control.json
 """
 from __future__ import annotations
@@ -62,7 +62,7 @@ SEED = 0
 N_BOOT_RR = 2000
 MAX_KM = 60.0
 HOUR_WINDOW = 3
-BASE = "https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/{y}/{u}-{w}-{y}.gz"
+BASE = "https://noaa-isd-pds.s3.amazonaws.com/isd-lite/data/{y}/{u}-{w}-{y}.gz"
 
 
 def f_to_c(f):
@@ -90,7 +90,7 @@ def load_events():
                 t, d = float(g("wx_temp")), float(g("wx_dew_pt"))
             except ValueError:
                 continue
-            if (t == 0 and d == 0) or not (-60 < t < 130 and -60 < d < 130) or d > t + 2:
+            if d == 0 or not (-60 < t < 130 and -60 < d < 130) or d > t + 2:
                 continue
             try:
                 dt = datetime.strptime(g("ev_date")[:8], "%m/%d/%y")

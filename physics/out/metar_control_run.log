@@ -1,175 +1,175 @@
-study set: 1146 icing accidents, 2500 other accidents
-downloading 3137 station-years (first candidates) ...
-matched 3223 accidents (1033 icing) to routine hours
+study set: 1087 icing accidents, 2500 other accidents
+downloading 3135 station-years (first candidates) ...
+matched 3234 accidents (994 icing) to routine hours
 {
-  "n_icing_matched": 1033,
-  "n_other_matched": 2190,
-  "median_station_km": 19.8,
+  "n_icing_matched": 994,
+  "n_other_matched": 2240,
+  "median_station_km": 18.75,
   "hours_per_accident_median": 720.0,
-  "window_hours_per_accident_median": 214.0,
+  "window_hours_per_accident_median": 213.0,
   "all_hours/icing_vs_routine": {
-    "auc": 0.431,
+    "auc": 0.4483,
     "ci95": [
-      0.4129,
-      0.449
+      0.4302,
+      0.4664
     ],
-    "n_pos": 1033,
-    "n_neg": 103300,
-    "mean_pi_accidents": 0.7672,
-    "mean_pi_routine": 0.8196,
+    "n_pos": 994,
+    "n_neg": 99400,
+    "mean_pi_accidents": 0.7886,
+    "mean_pi_routine": 0.818,
     "zones": {
       "nil": {
-        "share_accidents": 0.0465,
-        "share_hours": 0.0312,
-        "relative_risk": 1.488
+        "share_accidents": 0.0322,
+        "share_hours": 0.0322,
+        "relative_risk": 1.0
       },
       "light": {
-        "share_accidents": 0.0571,
-        "share_hours": 0.0291,
-        "relative_risk": 1.961
+        "share_accidents": 0.0483,
+        "share_hours": 0.0298,
+        "relative_risk": 1.619
       },
       "moderate": {
-        "share_accidents": 0.2401,
-        "share_hours": 0.1975,
-        "relative_risk": 1.215
+        "share_accidents": 0.2374,
+        "share_hours": 0.1985,
+        "relative_risk": 1.196
       },
       "serious": {
-        "share_accidents": 0.6563,
-        "share_hours": 0.7421,
-        "relative_risk": 0.884
+        "share_accidents": 0.6821,
+        "share_hours": 0.7395,
+        "relative_risk": 0.922
       }
     }
   },
   "all_hours/other_vs_routine": {
-    "auc": 0.351,
+    "auc": 0.3929,
     "ci95": [
-      0.3391,
-      0.363
+      0.3812,
+      0.4046
     ],
-    "n_pos": 2190,
-    "n_neg": 219000,
-    "mean_pi_accidents": 0.6371,
-    "mean_pi_routine": 0.7896,
+    "n_pos": 2240,
+    "n_neg": 224000,
+    "mean_pi_accidents": 0.7087,
+    "mean_pi_routine": 0.7908,
     "zones": {
       "nil": {
-        "share_accidents": 0.1553,
-        "share_hours": 0.0529,
-        "relative_risk": 2.932
+        "share_accidents": 0.0906,
+        "share_hours": 0.0518,
+        "relative_risk": 1.748
       },
       "light": {
-        "share_accidents": 0.0836,
-        "share_hours": 0.0352,
-        "relative_risk": 2.371
+        "share_accidents": 0.0629,
+        "share_hours": 0.0351,
+        "relative_risk": 1.791
       },
       "moderate": {
-        "share_accidents": 0.2648,
-        "share_hours": 0.2149,
-        "relative_risk": 1.233
+        "share_accidents": 0.2875,
+        "share_hours": 0.2129,
+        "relative_risk": 1.35
       },
       "serious": {
-        "share_accidents": 0.4963,
-        "share_hours": 0.6969,
-        "relative_risk": 0.712
+        "share_accidents": 0.5589,
+        "share_hours": 0.7001,
+        "relative_risk": 0.798
       }
     }
   },
   "hour_matched/icing_vs_routine": {
-    "auc": 0.4728,
+    "auc": 0.492,
     "ci95": [
-      0.4549,
-      0.4908
+      0.474,
+      0.5099
     ],
-    "n_pos": 1033,
-    "n_neg": 101721,
-    "mean_pi_accidents": 0.7672,
-    "mean_pi_routine": 0.7902,
+    "n_pos": 994,
+    "n_neg": 97969,
+    "mean_pi_accidents": 0.7886,
+    "mean_pi_routine": 0.7889,
     "zones": {
       "nil": {
-        "share_accidents": 0.0465,
-        "share_hours": 0.0415,
-        "relative_risk": 1.12
+        "share_accidents": 0.0322,
+        "share_hours": 0.0423,
+        "relative_risk": 0.761
       },
       "light": {
-        "share_accidents": 0.0571,
+        "share_accidents": 0.0483,
         "share_hours": 0.0412,
-        "relative_risk": 1.386
+        "relative_risk": 1.172
       },
       "moderate": {
-        "share_accidents": 0.2401,
-        "share_hours": 0.238,
-        "relative_risk": 1.009
+        "share_accidents": 0.2374,
+        "share_hours": 0.2406,
+        "relative_risk": 0.987
       },
       "serious": {
-        "share_accidents": 0.6563,
-        "share_hours": 0.6793,
-        "relative_risk": 0.966
+        "share_accidents": 0.6821,
+        "share_hours": 0.6759,
+        "relative_risk": 1.009
       }
     }
   },
   "hour_matched/other_vs_routine": {
-    "auc": 0.4012,
+    "auc": 0.4508,
     "ci95": [
-      0.3889,
-      0.4135
+      0.4389,
+      0.4626
     ],
-    "n_pos": 2190,
-    "n_neg": 216225,
-    "mean_pi_accidents": 0.6371,
-    "mean_pi_routine": 0.746,
+    "n_pos": 2240,
+    "n_neg": 220730,
+    "mean_pi_accidents": 0.7087,
+    "mean_pi_routine": 0.7455,
     "zones": {
       "nil": {
-        "share_accidents": 0.1553,
-        "share_hours": 0.075,
-        "relative_risk": 2.071
+        "share_accidents": 0.0906,
+        "share_hours": 0.0757,
+        "relative_risk": 1.196
       },
       "light": {
-        "share_accidents": 0.0836,
-        "share_hours": 0.0518,
-        "relative_risk": 1.613
+        "share_accidents": 0.0629,
+        "share_hours": 0.0504,
+        "relative_risk": 1.249
       },
       "moderate": {
-        "share_accidents": 0.2648,
-        "share_hours": 0.2547,
-        "relative_risk": 1.04
+        "share_accidents": 0.2875,
+        "share_hours": 0.2554,
+        "relative_risk": 1.126
       },
       "serious": {
-        "share_accidents": 0.4963,
+        "share_accidents": 0.5589,
         "share_hours": 0.6185,
-        "relative_risk": 0.803
+        "relative_risk": 0.904
       }
     }
   },
   "icing_vs_other_accidents_same_subset": {
-    "auc": 0.6181,
+    "auc": 0.59,
     "ci95": [
-      0.5979,
-      0.6383
+      0.569,
+      0.6111
     ],
-    "n_pos": 1033,
-    "n_neg": 2190
+    "n_pos": 994,
+    "n_neg": 2240
   },
   "icing_specific_relative_risk_by_zone": {
-    "nil": 0.541,
-    "light": 0.859,
-    "moderate": 0.97,
-    "serious": 1.203
+    "nil": 0.636,
+    "light": 0.938,
+    "moderate": 0.877,
+    "serious": 1.116
   },
   "icing_specific_relative_risk_by_zone_ci95": {
     "nil": [
-      0.402,
-      0.694
+      0.453,
+      0.833
     ],
     "light": [
-      0.629,
-      1.112
+      0.681,
+      1.251
     ],
     "moderate": [
-      0.863,
-      1.088
+      0.78,
+      0.983
     ],
     "serious": [
-      1.146,
-      1.267
+      1.07,
+      1.163
     ]
   },
   "icing_specific_relative_risk_n_boot": 2000

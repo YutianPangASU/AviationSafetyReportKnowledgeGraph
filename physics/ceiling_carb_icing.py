@@ -1,6 +1,6 @@
 """Information-ceiling analysis for the carburetor-icing occurrence model.
 
-The physics model scores AUC 0.61 separating narrative-attributed icing
+The physics model scores AUC 0.58 separating narrative-attributed icing
 accidents from all other weather-reported accidents, using only recorded
 temperature and dewpoint. Read alone that number invites the reading that the
 model is weak. The question it cannot answer is how much separation those two
@@ -48,9 +48,9 @@ N_SPLITS = 5
 SEED = 0
 
 
-def load_joined() -> pd.DataFrame:
+def load_joined(keep_zero_dewpoint: bool = False) -> pd.DataFrame:
     """Same join as validate_carb_icing: factor vectors -> NTSB recorded weather."""
-    wx = build_weather_index()
+    wx = build_weather_index(keep_zero_dewpoint)
     print(f"weather index: {len(wx)} NTSB events with usable temp/dewpoint")
 
     df = pd.read_parquet(KG, columns=["record_id", "category", FACTOR,

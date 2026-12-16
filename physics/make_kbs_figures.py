@@ -1,7 +1,6 @@
 """Rebuild the vector artwork with saved fits, physical equations and TikZ.
 
-The fits come from physics/out_kbs/, which run_kbs_weather_filter.py writes
-with dewpoints of 0 F treated as missing.
+The fits come from physics/out/, which run_physics.py writes.
 
 Run python -B physics/make_kbs_figures.py from the repository root.
 Requires the analysis environment and TeX Live. Use check_kbs_cases.py
@@ -42,7 +41,7 @@ plt.rcParams.update({
 
 
 def read_fit(name):
-    return json.loads((ROOT / f"physics/out_kbs/{name}.json").read_text())
+    return json.loads((ROOT / f"physics/out/{name}.json").read_text())
 
 
 def save(fig, name):
@@ -154,12 +153,11 @@ def flight():
 
 
 def icing_weather():
-    """Use the same exclusion as the KBS weather analysis. Save only T and Td."""
-    data = ROOT / "physics/out_kbs/icing_weather.npz"
+    """Weather of the joined accidents. Save only T and Td."""
+    data = ROOT / "physics/out/icing_weather.npz"
     if (ROOT / "data/NTSB_ASRS/avall.mdb").is_file():
         from physics.ceiling_carb_icing import load_joined
         joined = load_joined()
-        joined = joined[~np.isclose(joined["dew_c"] * 1.8 + 32, 0)]
         xy = joined[["temp_c", "dew_c"]].to_numpy(float)
         positive = joined[ICE].to_numpy(bool)
         cases, others = xy[positive], xy[~positive]

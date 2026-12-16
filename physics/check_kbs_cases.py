@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from physics.ceiling_carb_icing import FACTOR, cv_auc, load_joined, p_carb_icing
 from physics.leaky_noisy_or import load_presence, load_edges, combine
 
-OUT = Path("physics/out_kbs")
+OUT = Path("physics/out")
 LOC = "LOSS_OF_CONTROL_INFLIGHT"
 STALL = "STALL"
 EF = "ENGINE_FAILURE"
@@ -77,10 +77,10 @@ def check_fits(data):
 
 
 def weather_sensitivity(data):
-    joined = load_joined()
+    joined = load_joined(keep_zero_dewpoint=True)
     dew_f = joined["dew_c"].to_numpy() * 1.8 + 32
     print("Dewpoints by degree F", {d: int(np.isclose(dew_f, d).sum()) for d in range(-2, 3)})
-    for label, frame in [("Unfiltered", joined), ("Exclude 0 F, used in the paper", joined[~np.isclose(dew_f, 0)])]:
+    for label, frame in [("Missing dewpoints kept as 0 F", joined), ("Removed, as in the paper", joined[~np.isclose(dew_f, 0)])]:
         y = frame[FACTOR].to_numpy(int)
         x = frame[["temp_c", "dew_c"]].to_numpy(float)
         pts = [p_carb_icing(t, d, "descent") for t, d in x]

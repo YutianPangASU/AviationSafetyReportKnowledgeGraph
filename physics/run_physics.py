@@ -1,16 +1,10 @@
-"""Rerun the physics analysis with dewpoints of exactly 0 F treated as missing.
+"""Rerun the whole physics analysis and write its results to physics/out/.
 
-The NTSB events table stores no blank dewpoint beside a nonzero temperature. A
-missing reading appears as 0. The released scripts drop a record only when the
-temperature and the dewpoint are both 0, so 5,547 of the 39,770 joined
-accidents keep a dewpoint of 0 F. The Knowledge-Based Systems paper excludes
-them. This script applies that filter to a temporary copy of the released
-scripts, runs them in order, and writes the results to physics/out_kbs/. The
-released scripts and physics/out/, which the preprint and the report use, stay
-unchanged.
+The scripts run in order in a temporary copy, so station files that the routine
+weather comparison downloads stay out of the repository.
 
 Run from the repository root with the qwen-vllm environment (about 7 minutes):
-    python -B physics/run_kbs_weather_filter.py
+    python -B physics/run_physics.py
 Needs both NTSB databases, mdb-export and a connection for NOAA station files
 that are not in data/isd_lite/.
 """
@@ -22,20 +16,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "physics/out_kbs"
-PATCHES = [  # file, released condition, condition with the dewpoint filter
-    ("validate_carb_icing.py", 'if not (t and d) or (t == "0" and d == "0"):', 'if not (t and d) or d == "0":'),
-    ("heldout_occurrence.py", '& ~((df["wx_temp"] == 0) & (df["wx_dew_pt"] == 0))', '& ~(df["wx_dew_pt"] == 0)'),
-    ("metar_control.py", "if (t == 0 and d == 0) or", "if d == 0 or"),
-    ("violation_rate.py", "not (t == 0 and dp == 0)", "dp != 0"),
-    ("severity_groundtruth_check.py", "not (t == 0 and dp == 0)", "dp != 0"),
-    # NOAA moved the archive. The released address now returns a web page.
-    ("metar_control.py", "https://www.ncei.noaa.gov/pub/data/noaa/isd-lite/{y}/{u}-{w}-{y}.gz",
-     "https://noaa-isd-pds.s3.amazonaws.com/isd-lite/data/{y}/{u}-{w}-{y}.gz"),
-]
+OUT = ROOT / "physics/out"
 STEPS = ["calibrate_physics", "validate_carb_icing", "ceiling_carb_icing", "sensitivity_carb_icing", "loc_risk_model",
          "ef_risk_model", "risk_uncertainty", "violation_rate", "probability_of_necessity", "heldout_occurrence",
          "metar_control", "severity_groundtruth_check"]
+LOGGED = ["risk_uncertainty", "violation_rate", "heldout_occurrence", "metar_control"]     # printed summaries are released too
 
 
 def benchmark() -> None:
@@ -75,15 +60,9 @@ def benchmark() -> None:
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        shutil.copytree(ROOT / "physics", work / "physics", ignore=shutil.ignore_patterns("out", "out_kbs", "__pycache__"))
+        shutil.copytree(ROOT / "physics", work / "physics", ignore=shutil.ignore_patterns("out", "__pycache__"))
         (work / "physics/out").mkdir()
         shutil.copy(ROOT / "physics/out/stall_prior_values.json", work / "physics/out")
-        for name, old, new in PATCHES:
-            path = work / "physics" / name
-            text = path.read_text()
-            if text.count(old) != 1:
-                raise ValueError(f"{name}: expected one occurrence of {old!r}")
-            path.write_text(text.replace(old, new))
         (work / "event_extraction").symlink_to(ROOT / "event_extraction")
         (work / "data").mkdir()
         (work / "data/NTSB_ASRS").symlink_to(ROOT / "data/NTSB_ASRS")
@@ -92,12 +71,15 @@ def main() -> None:
             if empty.stat().st_size == 0:
                 empty.unlink()                                             # earlier misses, tried again
         for step in STEPS:
-            subprocess.run([sys.executable, "-B", f"physics/{step}.py"], cwd=work, check=True, stdout=subprocess.DEVNULL)
+            run = subprocess.run([sys.executable, "-W", "ignore", "-B", f"physics/{step}.py"], cwd=work, check=True,
+                                 stdout=subprocess.PIPE, text=True)
+            if step in LOGGED:
+                (work / f"physics/out/{step}_run.log").write_text(run.stdout)
             print("done", step, flush=True)
-        subprocess.run([sys.executable, "-B", "physics/run_kbs_weather_filter.py", "benchmark"], cwd=work, check=True,
+        subprocess.run([sys.executable, "-B", "physics/run_physics.py", "benchmark"], cwd=work, check=True,
                        stdout=subprocess.DEVNULL)
         OUT.mkdir(exist_ok=True)
-        for result in sorted((work / "physics/out").glob("*.json")):
+        for result in sorted((work / "physics/out").iterdir()):
             shutil.copy(result, OUT)
     print("wrote", OUT.relative_to(ROOT))
 

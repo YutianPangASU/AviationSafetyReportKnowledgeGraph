@@ -8,7 +8,7 @@ occurrence probability.
 
 Join: factor_vectors.parquet (record_id, CARBURETOR flag) -> NTSB ev_id (strip
 the aircraft suffix) -> events.wx_temp / wx_dew_pt (Fahrenheit -> Celsius;
-(0,0) pairs dropped as missing).
+a dewpoint of 0 F marks a missing reading and is dropped).
 
 Outputs:
   physics/out/carb_icing_validation.json   summary stats
@@ -33,8 +33,13 @@ def f_to_c(f: float) -> float:
     return (f - 32.0) * 5.0 / 9.0
 
 
-def build_weather_index() -> dict[str, tuple[float, float]]:
-    """ev_id -> (temp_c, dew_c), Fahrenheit converted, (0,0)/implausible dropped."""
+def build_weather_index(keep_zero_dewpoint: bool = False) -> dict[str, tuple[float, float]]:
+    """ev_id -> (temp_c, dew_c), Fahrenheit converted, missing and implausible dropped.
+
+    The events table stores a missing dewpoint as 0 F. Releases 0.1 to 0.3 dropped
+    a record only when the temperature was 0 F as well. keep_zero_dewpoint=True
+    restores that behavior for the comparison in Table 11 of the paper.
+    """
     wx: dict[str, tuple[float, float]] = {}
     for db in DBS:
         if not os.path.exists(db):
@@ -47,7 +52,7 @@ def build_weather_index() -> dict[str, tuple[float, float]]:
         i_id, i_t, i_d = ix["ev_id"], ix["wx_temp"], ix["wx_dew_pt"]
         for row in r:
             t, d = row[i_t].strip(), row[i_d].strip()
-            if not (t and d) or (t == "0" and d == "0"):
+            if not (t and d) or (d == "0" and (t == "0" or not keep_zero_dewpoint)):
                 continue
             try:
                 tf, df = float(t), float(d)

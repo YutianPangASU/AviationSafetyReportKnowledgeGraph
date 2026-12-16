@@ -80,7 +80,7 @@ def build_index():
         for r in export(db, "events"):
             t, dp = fnum(r.get("wx_temp")), fnum(r.get("wx_dew_pt"))
             tc = dc = None
-            if (t is not None and dp is not None and not (t == 0 and dp == 0)
+            if (t is not None and dp is not None and dp != 0
                     and -60 < t < 130 and -60 < dp < 130 and dp <= t + 2):
                 tc, dc = f_to_c(t), f_to_c(min(dp, t))
             w, wd = fnum(r.get("wind_vel_kts")), fnum(r.get("wind_dir_deg"))

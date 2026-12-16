@@ -3,21 +3,21 @@
   "availability_zero_eps": 1e-09,
   "n_transitions": 334611,
   "guard_coverage": {
-    "checkable": 1539,
-    "checkable_frac": 0.0046,
-    "guarded_drivers_unrecorded": 14382,
+    "checkable": 1468,
+    "checkable_frac": 0.0044,
+    "guarded_drivers_unrecorded": 14453,
     "unguarded": 318690
   },
   "arms": {
     "true": {
-      "checkable": 1539,
-      "violations": 290,
-      "violation_rate": 0.1884,
+      "checkable": 1468,
+      "violations": 269,
+      "violation_rate": 0.1832,
       "per_guard": {
         "carb_icing": {
-          "checkable": 1222,
-          "violations": 28,
-          "rate": 0.0229
+          "checkable": 1151,
+          "violations": 7,
+          "rate": 0.0061
         },
         "gust_overload": {
           "checkable": 27,
@@ -37,14 +37,14 @@
       }
     },
     "negate": {
-      "checkable": 1539,
-      "violations": 363,
-      "violation_rate": 0.2359,
+      "checkable": 1468,
+      "violations": 353,
+      "violation_rate": 0.2405,
       "per_guard": {
         "carb_icing": {
-          "checkable": 1222,
-          "violations": 339,
-          "rate": 0.2774
+          "checkable": 1151,
+          "violations": 329,
+          "rate": 0.2858
         },
         "gust_overload": {
           "checkable": 27,
@@ -64,41 +64,41 @@
       }
     },
     "permute": {
-      "checkable": 1482,
-      "violations": 290,
-      "violation_rate": 0.1957,
+      "checkable": 1387,
+      "violations": 273,
+      "violation_rate": 0.1968,
       "per_guard": {
         "carb_icing": {
-          "checkable": 1213,
-          "violations": 48,
-          "rate": 0.0396
+          "checkable": 1113,
+          "violations": 15,
+          "rate": 0.0135
         },
         "gust_overload": {
-          "checkable": 20,
-          "violations": 20,
+          "checkable": 22,
+          "violations": 22,
           "rate": 1.0
         },
         "gust_stall": {
-          "checkable": 179,
+          "checkable": 172,
           "violations": 164,
-          "rate": 0.9162
+          "rate": 0.9535
         },
         "shear_stall": {
-          "checkable": 70,
-          "violations": 58,
-          "rate": 0.8286
+          "checkable": 80,
+          "violations": 72,
+          "rate": 0.9
         }
       }
     },
     "population": {
-      "checkable": 1539,
-      "violations": 480,
-      "violation_rate": 0.3119,
+      "checkable": 1468,
+      "violations": 325,
+      "violation_rate": 0.2214,
       "per_guard": {
         "carb_icing": {
-          "checkable": 1222,
-          "violations": 189,
-          "rate": 0.1547
+          "checkable": 1151,
+          "violations": 32,
+          "rate": 0.0278
         },
         "gust_overload": {
           "checkable": 27,
@@ -112,16 +112,16 @@
         },
         "shear_stall": {
           "checkable": 93,
-          "violations": 80,
-          "rate": 0.8602
+          "violations": 82,
+          "rate": 0.8817
         }
       }
     }
   },
   "p_value_true_vs_population": {
-    "carb_icing": 1.0823329907159185e-53,
+    "carb_icing": 8.28261111176728e-08,
     "gust_overload": 1.0,
     "gust_stall": 0.0028612430364535557,
-    "shear_stall": 1.8474541960286189e-06
+    "shear_stall": 4.478963410595107e-08
   }
 }

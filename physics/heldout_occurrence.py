@@ -91,7 +91,7 @@ def export_events() -> pd.DataFrame:
     for c in ("wx_temp", "wx_dew_pt"):
         df[c] = pd.to_numeric(df[c], errors="coerce")
     ok = (df["wx_temp"].notna() & df["wx_dew_pt"].notna()
-          & ~((df["wx_temp"] == 0) & (df["wx_dew_pt"] == 0))
+          & (df["wx_dew_pt"] != 0)                    # 0 F marks a missing dewpoint
           & df["wx_temp"].between(-59, 129) & df["wx_dew_pt"].between(-59, 129)
           & (df["wx_dew_pt"] <= df["wx_temp"] + 2))
     df = df[ok].copy()

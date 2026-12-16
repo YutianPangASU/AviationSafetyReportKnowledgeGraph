@@ -41,7 +41,7 @@ ax1.clabel(cs, fmt={0.40: "Moderate", 0.80: "Serious"}, fontsize=FS)
 
 # Non-icing accidents as density contours, so the figure shows separation
 # and not only concentration (review 2026-09-14, comment 11). The contours
-# enclose 50, 80 and 95 percent of the 38,565 other weather-reported accidents.
+# enclose 50, 80 and 95 percent of the 33,087 other weather-reported accidents.
 try:
     from physics.ceiling_carb_icing import load_joined
     joined = load_joined()
