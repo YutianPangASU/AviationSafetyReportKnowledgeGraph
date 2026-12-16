@@ -11,11 +11,14 @@ mode probability that supports interventions and counterfactuals. Where the pape
 "is released with the code" or "is in the code repository", it is listed below.
 
 Archived on Zenodo: [10.5281/zenodo.23423657](https://doi.org/10.5281/zenodo.23423657) resolves to the
-latest version, and each release has its own DOI. The paper and the technical report cite the release
-whose code produced their numbers, by DOI and commit. `CITATION.cff` gives the citation.
+latest version, and each release has its own DOI. `CITATION.cff` gives the citation.
 
-Paper section, table and figure numbers refer to the IEEE build. Items marked "full build" appear
-only in the longer manuscript.
+**Correction in release 0.4.** Releases 0.1 to 0.3, and versions 1 to 3 of arXiv:2610.35658, read NTSB
+dewpoints stored as 0 °F as measurements. Most are missing readings, and the icing results changed when
+they were removed. The loss of control results did not. See `CHANGELOG.md`.
+
+Paper section, table and figure numbers refer to version 4 of arXiv:2610.35658. Items marked "earlier
+versions" appear only in versions 1 to 3 or in no public version.
 
 ## Licence
 
@@ -45,14 +48,14 @@ Provenance of the material the repository carries or derives from:
 
 | Paper item | Where it is |
 |---|---|
-| Full learned networks with bootstrap stabilities (Figs. of the loss of control and airframe failure networks; Sec. V-G) | `event_extraction/out/aggregate_kg/per_category_dag/LOC-I.csv` (60 edges) and `SCF-PP.csv` (42 edges). Columns: `src`, `dst`, `support_count`, `bootstrap_stability` (share of 30 bootstrap refits that keep the edge), `direction_score`, `llm_prior`, `laplacian_prior`, `pc_directed`, `pc_oriented_by_llm`, `from_cpdag_undirected`. The figures draw the edges with stability of at least 0.5. |
-| Networks learned without the ordering priors (full build) | `event_extraction/out/aggregate_kg/per_category_dag_noprior/` |
-| Complete graph-level intervention tables, all 26 factors with a nonempty adjustment set (Table IV) | `event_extraction/out/causation_kg/backdoor_table_LOC-I.json`, `backdoor_table_SCF-PP.json` (crude and adjusted effects, adjustment sets, 95% percentiles over 400 bootstrap resamples) |
-| FCI marks and E-values (Table IV) | `event_extraction/out/causation_kg/fci_check_LOC-I.json`, `fci_check_SCF-PP.json` |
-| Effect of the language model priors (full build) | `event_extraction/out/causation_kg/prior_ablation.json` |
-| Judge outputs of the extraction evaluation (Sec. V-A) | recall: `event_extraction/out/semantic_eval_v4_narrative.jsonl`, `semantic_eval_v4_grounded.jsonl`; chain order: `chain_order_v4_narrative.jsonl`, `chain_order_v4_grounded.jsonl`; TSB order: `tsb_order_judged.jsonl`; repeat runs: `selfconsistency/` |
-| Precision against the NTSB factor flags (Sec. V-A) | `event_extraction/out/factor_flags/factor_flag_precision.json`; judge outputs `judge_F.jsonl` (factor-flagged entries) and `judge_C_repro.jsonl` (the cause flags re-judged on the same FP8 server) |
-| Cross-family check on full investigation reports (Sec. V-A) | `event_extraction/gold496/`: inputs, Claude outputs in `outputs/`, judge cache in `judge_cache/`, gold findings `gold.jsonl`, scores `scores.json`, procedure in `RUNBOOK.md` and `COMPLETED.md` |
+| Full learned networks with bootstrap stabilities (Fig. 8; Sec. 6.7) | `event_extraction/out/aggregate_kg/per_category_dag/LOC-I.csv` (60 edges) and `SCF-PP.csv` (42 edges). Columns: `src`, `dst`, `support_count`, `bootstrap_stability` (share of 30 bootstrap refits that keep the edge), `direction_score`, `llm_prior`, `laplacian_prior`, `pc_directed`, `pc_oriented_by_llm`, `from_cpdag_undirected`. The figures draw the edges with stability of at least 0.5. |
+| Networks learned without the ordering priors (Sec. 6.8) | `event_extraction/out/aggregate_kg/per_category_dag_noprior/` |
+| Complete graph-level intervention tables, all 26 factors with a nonempty adjustment set (Table 13) | `event_extraction/out/causation_kg/backdoor_table_LOC-I.json`, `backdoor_table_SCF-PP.json` (crude and adjusted effects, adjustment sets, 95% percentiles over 400 bootstrap resamples) |
+| FCI marks and E-values (Table 13) | `event_extraction/out/causation_kg/fci_check_LOC-I.json`, `fci_check_SCF-PP.json` |
+| Effect of the language model priors (Sec. 6.8) | `event_extraction/out/causation_kg/prior_ablation.json` |
+| Judge outputs of the extraction evaluation (Sec. 6.1, Table 8) | recall: `event_extraction/out/semantic_eval_v4_narrative.jsonl`, `semantic_eval_v4_grounded.jsonl`; chain order: `chain_order_v4_narrative.jsonl`, `chain_order_v4_grounded.jsonl`; TSB order: `tsb_order_judged.jsonl`; repeat runs: `selfconsistency/` |
+| Precision against the NTSB factor flags (Sec. 6.1) | `event_extraction/out/factor_flags/factor_flag_precision.json`; judge outputs `judge_F.jsonl` (factor-flagged entries) and `judge_C_repro.jsonl` (the cause flags re-judged on the same FP8 server) |
+| Cross-family check on full investigation reports (Sec. 6.1) | `event_extraction/gold496/`: inputs, Claude outputs in `outputs/`, judge cache in `judge_cache/`, gold findings `gold.jsonl`, scores `scores.json`, procedure in `RUNBOOK.md` and `COMPLETED.md` |
 | Extraction prompt and schema | `event_extraction/prompts/system_v4.txt`, `schema_v4.json`, `few_shot_v4.json` (built by `event_extraction/scripts/build_fewshot_v4.py`); decoding settings in `event_extraction/scripts/extract_vllm.py` |
 | Judge prompt | `JUDGE_SYSTEM` and `JUDGE_SCHEMA` in `event_extraction/scripts/semantic_eval.py`, shared by `eval_chain_order.py` and `eval_tsb_order.py`; the cross-family judge is in `event_extraction/gold496/score_gold.py` |
 | Extracted chains | `event_extraction/out/full_corpus_v4.jsonl.gz` (raw run, 56,202 records, retries included) and `event_extraction/out/causation_kg/per_accident_chains.jsonl.gz` (the 55,940 valid chains) |
@@ -81,21 +84,24 @@ the note in `_common.py` before using them.
 | Extraction | `event_extraction/scripts/extract_vllm.py` | `event_extraction/out/full_corpus_v4.jsonl` (released as `full_corpus_v4.jsonl.gz`) |
 | Causation graph | `event_extraction/scripts/build_kg_v4.py` | `event_extraction/out/causation_kg/` |
 | Per-category networks | `event_extraction/scripts/run_stage3_v4_pipeline.sh` (precedence, language model order, PC with and without priors, reorientation, 30 bootstrap refits) | `event_extraction/out/aggregate_kg/` |
-| Fig. 1 framework | drawn in TikZ in the manuscript source | |
-| Table I guards | `physics/guards.py` | |
-| Table II and Fig. 3 engine failure | `physics/ef_risk_model.py`, `physics/risk_uncertainty.py`, `physics/make_ef_fig.py` | `physics/out/ef_risk.json`, `risk_uncertainty.json` |
-| Table III probability of necessity | `physics/probability_of_necessity.py` | `physics/out/probability_of_necessity.json` |
-| Table IV graph-level interventions | `event_extraction/scripts/stage3/backdoor_table.py`, `event_extraction/scripts/stage3/fci_check.py` | `event_extraction/out/causation_kg/backdoor_table_*.json`, `fci_check_*.json` |
-| Fig. 2 carburetor icing surface | `physics/make_carb_icing_fig.py`, `physics/carb_icing_model.py` | reads `physics/out/carb_icing_accidents.csv` |
-| Sec. V-A extraction fidelity | `event_extraction/scripts/semantic_eval.py`, `eval_chain_order.py`, `eval_extraction_extras.py`, `judge_factor_flags.py`, `run_selfconsistency.sh`, `score_selfconsistency.py`, `validate_extraction.py` | `event_extraction/out/*_v4_*.summary.json`, `eval_extras_v4_*.json`, `selfconsistency/` |
-| Sec. V-B admissibility monitor | `physics/violation_rate.py` | `physics/out/violation_rate.json` |
-| Sec. V-C calibration | `physics/calibrate_physics.py` | `physics/out/calibration.json`, `stall_prior_values.json` |
-| Sec. V-D separation ceiling | `physics/ceiling_carb_icing.py`, `physics/review_checks/icing_delong_bayes.py` | `physics/out/carb_icing_ceiling.json` |
-| Sec. V-E routine weather | `physics/metar_control.py` (downloads NOAA ISD-Lite into `data/isd_lite/`) | `physics/out/metar_control.json` |
-| Sec. V-F later years | `physics/heldout_occurrence.py`, `physics/severity_groundtruth_check.py` | `physics/out/heldout_occurrence.json`, `severity_groundtruth_check.json` |
-| Carburetor icing validation (full build) | `physics/validate_carb_icing.py` | `physics/out/carb_icing_validation.json`, `carb_icing_accidents.csv` |
-| Sensitivity to the constants (full build) | `physics/sensitivity_carb_icing.py` | `physics/out/carb_icing_sensitivity.json` |
-| Loss of control study (full build) | `physics/loc_risk_model.py`, `make_loc_fig.py`, `make_loc_kg_fig.py`, `make_factor_physics_fig.py`, `make_locdag_top.py` | `physics/out/loc_risk.json` |
+| Figs. 1, 2 and 8 diagrams | drawn in TikZ in the manuscript source | |
+| Figs. 3 to 7 plots | `physics/make_kbs_figures.py` | reads `physics/out/` |
+| Report traces, case study arithmetic and both rows of Table 11 | `physics/check_kbs_cases.py` | printed |
+| All physics results in one run | `physics/run_physics.py` | `physics/out/` |
+| Table 1 guards | `physics/guards.py` | |
+| Tables 2 and 6, Sec. 5.6 engine power loss | `physics/ef_risk_model.py`, `physics/risk_uncertainty.py` (earlier versions: `physics/make_ef_fig.py`) | `physics/out/ef_risk.json`, `risk_uncertainty.json` |
+| Table 7 probability of necessity | `physics/probability_of_necessity.py` | `physics/out/probability_of_necessity.json` |
+| Table 13 graph-level interventions | `event_extraction/scripts/stage3/backdoor_table.py`, `event_extraction/scripts/stage3/fci_check.py` | `event_extraction/out/causation_kg/backdoor_table_*.json`, `fci_check_*.json` |
+| Carburetor icing surface (Sec. 5.4) | `physics/carb_icing_model.py` (earlier versions: `physics/make_carb_icing_fig.py`) | |
+| Sec. 6.1 extraction fidelity | `event_extraction/scripts/semantic_eval.py`, `eval_chain_order.py`, `eval_extraction_extras.py`, `judge_factor_flags.py`, `run_selfconsistency.sh`, `score_selfconsistency.py`, `validate_extraction.py` | `event_extraction/out/*_v4_*.summary.json`, `eval_extras_v4_*.json`, `selfconsistency/` |
+| Sec. 6.2, Table 9 admissibility monitor | `physics/violation_rate.py` | `physics/out/violation_rate.json` |
+| Sec. 6.3, Table 10 calibration | `physics/calibrate_physics.py` | `physics/out/calibration.json`, `stall_prior_values.json` |
+| Sec. 6.4 recorded weather | `physics/ceiling_carb_icing.py`, the benchmark in `physics/run_physics.py` | `physics/out/carb_icing_ceiling.json`, `weather_benchmark.json` |
+| Sec. 6.5 routine weather | `physics/metar_control.py` (downloads NOAA ISD-Lite into `data/isd_lite/`) | `physics/out/metar_control.json` |
+| Sec. 6.6, Table 12 later years | `physics/heldout_occurrence.py`, `physics/severity_groundtruth_check.py` | `physics/out/heldout_occurrence.json`, `severity_groundtruth_check.json` |
+| Sec. 5.5 carburetor icing validation | `physics/validate_carb_icing.py` | `physics/out/carb_icing_validation.json`, `carb_icing_accidents.csv` |
+| Sec. 6.8 sensitivity to the constants | `physics/sensitivity_carb_icing.py` | `physics/out/carb_icing_sensitivity.json` |
+| Sec. 4, Tables 2 to 5 loss of control study | `physics/loc_risk_model.py`, `physics/risk_uncertainty.py` (earlier versions: `make_loc_fig.py`, `make_loc_kg_fig.py`, `make_factor_physics_fig.py`, `make_locdag_top.py`) | `physics/out/loc_risk.json`, `risk_uncertainty.json`, `calibration.json` |
 
 ## Constants and Priors of the Physics Layer
 
@@ -119,7 +125,7 @@ in `physics/factor_models.py`, `jsbsim_stall.py`, `stall_model.py`, `carb_icing_
 | Carburetor icing exposure | kappa 0.60 per hPa, light zone onset w_thr 0.176 hPa | set to the chart zones (FAA SAIB CE-09-35) |
 | Fuel margin | sigma = 0.25 t_flight | authors' judgment |
 | Engine base hazard | 1e-4 per flight hour | order of magnitude, surrogate only |
-| Leading factor rule | rho = 0.02 | Sec. III-B |
+| Leading factor rule | rho = 0.02 | Sec. 3.2 |
 
 The engine failure study uses only the carburetor icing constants, the fuel margin and the leading
 factor rule. The fuel term is not calibrated and enters the combination at its corpus base rate.

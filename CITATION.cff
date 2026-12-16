@@ -8,7 +8,9 @@ abstract: >-
   Quantification and Interventional Analysis". It holds the extraction code,
   the causal chains extracted from 56,202 NTSB and FAA accident reports, the
   learned causal networks, the intervention tables, the judge outputs and the
-  physics layer.
+  physics layer. Version 0.4 corrects an error in versions 0.1 to 0.3: NTSB
+  dewpoints stored as 0 F, which mark missing readings, were treated as
+  measurements. See CHANGELOG.md.
 authors:
   - family-names: Pang
     given-names: Yutian
@@ -37,10 +39,10 @@ authors:
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23423657
-    description: "All versions (concept DOI)"
+    description: "All versions (concept DOI), resolves to the latest release and is cited by the paper"
   - type: doi
     value: 10.5281/zenodo.23934456
-    description: "Release v0.3, commit a3375de, cited by the paper and the technical report"
+    description: "Release v0.3, commit a3375de, with the uncorrected icing results"
   - type: doi
     value: 10.5281/zenodo.23478971
     description: "Release v0.2, commit 198b5ed"
@@ -51,8 +53,7 @@ repository-code: "https://github.com/YutianPangASU/AviationSafetyReportKnowledge
 license:
   - Apache-2.0
   - CC-BY-4.0
-version: "0.3"
-date-released: 2026-11-03
+version: "0.4"
 keywords:
   - aviation safety
   - causal inference

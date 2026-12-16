@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "AviationSafetyReportKnowledgeGraph: Code, Extracted Chains, Learned Networks and Judge Outputs",
-  "description": "Companion repository for \"A Hybrid Framework for Explainable Aviation Risk: Causal Chain Extraction from Safety Reports with Physics-Based Failure Quantification and Interventional Analysis\". It holds the extraction code, the causal chains extracted from 56,202 NTSB and FAA accident reports, the learned causal networks, the intervention tables, the judge outputs and the physics layer. The code is released under Apache 2.0 and the derived data under CC BY 4.0; see LICENSE and LICENSE-DATA.",
+  "description": "Companion repository for \"A Hybrid Framework for Explainable Aviation Risk: Causal Chain Extraction from Safety Reports with Physics-Based Failure Quantification and Interventional Analysis\". It holds the extraction code, the causal chains extracted from 56,202 NTSB and FAA accident reports, the learned causal networks, the intervention tables, the judge outputs and the physics layer. The code is released under Apache 2.0 and the derived data under CC BY 4.0; see LICENSE and LICENSE-DATA. Version 0.4 corrects an error in versions 0.1 to 0.3: NTSB dewpoints stored as 0 F, which mark missing readings, were treated as measurements. This overstated icing discrimination by about 0.03 in AUC. The loss of control results are unaffected. See Section 5.5 and Table 11 of version 4 of arXiv:2610.35658, and CHANGELOG.md.",
   "creators": [
     {"name": "Pang, Yutian", "affiliation": "The University of Texas at Austin", "orcid": "0000-0001-6343-9641"},
     {"name": "Tian, Yifang", "affiliation": "University of Toronto", "orcid": "0000-0002-8253-2064"},
@@ -13,5 +13,5 @@
   "keywords": ["aviation safety", "causal inference", "knowledge graph", "large language models", "physics-based risk modeling"],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "0.3"
+  "version": "0.4"
 }
