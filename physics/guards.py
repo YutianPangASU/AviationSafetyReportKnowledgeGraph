@@ -34,7 +34,7 @@ Guard semantics per transition:
         drivers (fuel state, flight time) are not in the coded record;
         guarded but never checkable from recorded drivers.
 
-The corrupted-guard control (paper Sec. 6) enters here: corrupt="negate"
+The corrupted-guard control (paper Appendix C.1) enters here: corrupt="negate"
 flips every margin's sign before the availability is read, destroying the
 physical signal while preserving the bookkeeping.
 """

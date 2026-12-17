@@ -8,7 +8,7 @@ Releases 0.1 to 0.3 read NTSB dewpoints stored as 0 °F as measurements. Most ar
 scripts dropped a record only when the temperature was 0 °F as well, so 5,547 of the 39,770 accidents with
 both a chain and weather were read as very dry air. This overstated icing discrimination by about 0.03 in
 AUC. The same error is in versions 1 to 3 of arXiv:2610.35658. Version 4 corrects it and explains it in
-Section 5.5 and Table 11.
+Section 5.5 and Table 7.
 
 The fix is in commit [0fc3c26](https://github.com/YutianPangASU/AviationSafetyReportKnowledgeGraph/commit/0fc3c26),
 which corrects the released scripts and replaces the results in `physics/out/`. Commit

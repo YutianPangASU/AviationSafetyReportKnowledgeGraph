@@ -38,7 +38,7 @@ def build_weather_index(keep_zero_dewpoint: bool = False) -> dict[str, tuple[flo
 
     The events table stores a missing dewpoint as 0 F. Releases 0.1 to 0.3 dropped
     a record only when the temperature was 0 F as well. keep_zero_dewpoint=True
-    restores that behavior for the comparison in Table 11 of the paper.
+    restores that behavior for the comparison in Table 7 of the paper.
     """
     wx: dict[str, tuple[float, float]] = {}
     for db in DBS:

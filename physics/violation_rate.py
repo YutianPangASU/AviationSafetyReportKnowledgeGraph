@@ -1,4 +1,4 @@
-"""Physical-violation rate of the extracted chains (paper Sec. 3.4 / Sec. 6).
+"""Physical-violation rate of the extracted chains (paper Sec. 3.4 and Appendix C.1).
 
 Runs the admissibility monitor over every transition of every extracted
 corpus chain: a transition is checkable when it carries a guard and the
