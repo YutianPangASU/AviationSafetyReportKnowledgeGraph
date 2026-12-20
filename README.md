@@ -143,6 +143,18 @@ factor rule. The fuel term is not calibrated and enters the combination at its c
 - Cross-family extractors: `claude-opus-5`, `claude-sonnet-5`, `claude-haiku-4-5`, run on 9 and
   10 August 2026 (`event_extraction/gold496/`).
 
+## AI Coding Tools
+
+The analysis and figure code was written with the assistance of the tools below, under the authors'
+direction. The language models that are part of the method are listed under Language Models.
+
+- Claude Code (Anthropic): versions 2.1.309 to 2.1.353 in the session records kept since
+  26 October 2026, with the models Claude Opus 5.5, Claude Fable 5.1 and Claude Fable 5.2. Commit
+  records from July to October 2026 also name Claude Fable 5 and Claude Opus 5; the tool versions
+  of that period were not recorded.
+- Codex (OpenAI): `codex-cli` 0.178.0-alpha.5 with the model `gpt-6.3-astra`, on 15 and
+  16 December 2026.
+
 ## Source Data
 
 All source records are public. Apart from the public domain files named under Licence, they are
