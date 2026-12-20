@@ -4,7 +4,7 @@ Companion repository for *A Hybrid Framework for Explainable Aviation Risk: Caus
 from Safety Reports with Physics-Based Failure Quantification and Interventional Analysis*
 (Y. Pang, Y. Tian, X. Zhao, J. Hu, J.-P. Clarke and H.-A. Jacobsen).
 
-The paper extracts one ordered causal chain from each of 56,202 NTSB and FAA accident reports with a
+The paper extracts one ordered causal chain from each of 56,202 NTSB and FAA accident and incident reports with a
 locally served language model, aggregates the chains into a causation graph, attaches physics
 occurrence models to the factors whose drivers are physical, and combines the factors into a failure
 mode probability that supports interventions and counterfactuals. Where the paper says that something
